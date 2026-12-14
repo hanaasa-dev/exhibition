@@ -113,21 +113,20 @@
   }
   .badge { display: block; line-height: 0; }
   .badge-apple img { height: var(--bh); width: auto; }
-  /* Android版の準備中の枠：App Storeバッジと同じ幅・高さ・角の丸み */
-  .badge-soon {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: calc(var(--bh) * 108.85 / 40);
+  /* Google Playの公式バッジ（646×250・上下29pxずつ透明）。見えている部分の高さをAppleにそろえ、透明な余白は枠で隠す */
+  .badge-play {
+    width: calc(var(--bh) * 646 / 192);
     height: var(--bh);
-    border: 1px solid #CFC6B4;
-    border-radius: calc(var(--bh) * 0.16);
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.3;
+    overflow: hidden;
+  }
+  .badge-play img {
+    display: block;
+    width: 100%;
+    height: calc(var(--bh) * 250 / 192);
+    margin-top: calc(var(--bh) * -29 / 192);
   }
   .badge-apple:focus-visible,
+  .badge-play:focus-visible,
   .more:focus-visible {
     outline: 3px solid var(--green);
     outline-offset: 3px;
@@ -187,16 +186,9 @@
         <a class="badge badge-apple" href="https://apps.apple.com/jp/app/id6801993680">
           <img src="assets/badge-app-store-ja.svg" width="131" height="48" alt="App Storeからダウンロード">
         </a>
-        <!-- Android版を公開したら、下の div を Google Play の公式バッジに差し替える。
-             バッジは Google の Partner Marketing Hub から最新の日本語版を取り、assets/ に置く。
-             Google の決まり：高さ28px以上・ほかのバッジと同じ大きさ以上・色や形を変えない。
-          <a class="badge badge-play" href="https://play.google.com/store/apps/details?id=com.hanaasa.minnademetronome">
-            <img src="assets/badge-google-play-ja.png" alt="Google Play で手に入れよう">
-          </a>
-        -->
-        <div class="badge-soon" role="img" aria-label="Android版は準備中です">
-          <span>Android版</span><span>準備中</span>
-        </div>
+        <a class="badge badge-play" href="https://play.google.com/store/apps/details?id=com.hanaasa.minnademetronome">
+          <img src="assets/badge-google-play-ja.png" width="646" height="250" alt="Google Play で手に入れよう">
+        </a>
       </div>
     </section>
 
